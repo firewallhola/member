@@ -22,11 +22,9 @@ def now_str():
 
 def is_valid_gmail_or_phone(value):
     v = value.strip()
-    # 11-digit phone number (optional spaces/dashes)
     digits = re.sub(r"\D", "", v)
     if len(digits) == 11 and re.fullmatch(r"[\d\s\+\-\(\)]+", v):
         return True
-    # Must be a valid @gmail.com email
     if re.fullmatch(r"[A-Za-z0-9._%+\-]+@gmail\.com", v, re.IGNORECASE):
         return True
     return False
