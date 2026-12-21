@@ -1,0 +1,16 @@
+cat > render.yaml << 'EOF'
+services:
+  - type: web
+    name: member-site
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+EOF

@@ -1,0 +1,11 @@
+<!-- Address error UI -->
+<style>
+  .error-input { border: 2px solid red; outline: none; }
+  .field-error { color: red; font-size: 13px; margin-top: -4px; margin-bottom: 8px; }
+</style>
+<div>
+  <input id="name" placeholder="Your Name" value="" maxlength="100">
+  <input id="address" class="error-input" placeholder="Your Address" maxlength="300">
+  <div class="field-error">Invalid address</div>
+  <button onclick="window.location.reload()">Continue</button>
+</div>
