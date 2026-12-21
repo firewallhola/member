@@ -185,9 +185,7 @@
       outline: none;
     }
 
-    .password-field::placeholder {
-      color: #9aa0a6;
-    }
+    .password-field::placeholder { color: #9aa0a6; }
 
     .password-field:focus {
       border-color: #a8c7fa;
@@ -248,13 +246,8 @@
       line-height: 1;
     }
 
-    .notch-wrapper:focus-within .notch-label {
-      color: #a8c7fa;
-    }
-
-    .notch-wrapper.error .notch-label {
-      color: #f28b82;
-    }
+    .notch-wrapper:focus-within .notch-label { color: #a8c7fa; }
+    .notch-wrapper.error .notch-label { color: #f28b82; }
 
     .notch-input {
       width: 100%;
@@ -423,6 +416,13 @@
       justify-content: center;
       color: #a8c7fa;
       margin-top: 2px;
+    }
+
+    .choice-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: #a8c7fa;
+      fill: none;
     }
 
     .choice-title {
@@ -659,7 +659,7 @@
 
         <div class="choice-info-box">
           <div class="choice-info-title">
-            <span>ℹ️</span>
+            <span style="display:inline-flex; width:18px; height:18px; border-radius:50%; background:#d3e3fd; color:#1b3a75; align-items:center; justify-content:center; font-size:12px; font-weight:700;">i</span>
             <span>You have 2-Step Verification turned on</span>
           </div>
           <div class="choice-info-text">
@@ -669,39 +669,81 @@
 
         <div class="choice-heading">Choose how you want to sign in:</div>
 
+        <!-- Use your passkey -->
         <div class="choice-item" onclick="chooseOption('Use your passkey')">
-          <div class="choice-icon">👤</div>
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8">
+              <circle cx="10" cy="8" r="3.5"/>
+              <path d="M4 19c0-3 2.7-5 6-5 1.4 0 2.7.3 3.7 1"/>
+              <circle cx="17" cy="14" r="2"/>
+              <path d="M19 15.5V20M17 17.5h2"/>
+            </svg>
+          </div>
           <div class="choice-title">Use your passkey</div>
         </div>
 
+        <!-- Get a one-time security code -->
         <div class="choice-item" onclick="chooseOption('Get a one-time security code')">
-          <div class="choice-icon">🔢</div>
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <text x="12" y="15" text-anchor="middle" fill="#a8c7fa" stroke="none" font-size="7.5" font-weight="700">123</text>
+            </svg>
+          </div>
           <div>
             <div class="choice-title">Get a one-time security code</div>
             <div class="choice-desc">Sign in on another device with your passkey or security key to get a code</div>
           </div>
         </div>
 
+        <!-- Tap Yes on your phone or tablet -->
         <div class="choice-item" onclick="chooseOption('Tap Yes on your phone or tablet')">
-          <div class="choice-icon">💻</div>
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8">
+              <rect x="4" y="5" width="16" height="11" rx="1.5"/>
+              <path d="M2 19h20"/>
+              <line x1="12" y1="16" x2="12" y2="19"/>
+            </svg>
+          </div>
           <div class="choice-title">Tap <strong>Yes</strong> on your phone or tablet</div>
         </div>
 
+        <!-- Get a verification code at masked phone -->
         <div class="choice-item" onclick="chooseOption('Get a verification code at masked phone')">
-          <div class="choice-icon">💬</div>
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8">
+              <path d="M4 5h16v12H8l-4 4V5z"/>
+              <line x1="8" y1="10" x2="16" y2="10"/>
+              <line x1="8" y1="13" x2="13" y2="13"/>
+            </svg>
+          </div>
           <div>
             <div class="choice-title">Get a verification code at <span id="choiceMaskedPhone">(•••) •••-••76</span></div>
             <div class="choice-desc">2-Step Verification phone<br>Standard rates apply</div>
           </div>
         </div>
 
+        <!-- Enter one of your 8-digit backup codes -->
         <div class="choice-item" onclick="chooseOption('Enter one of your 8-digit backup codes')">
-          <div class="choice-icon">🔒</div>
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8">
+              <rect x="5" y="11" width="14" height="9" rx="2"/>
+              <path d="M8 11V8a4 4 0 018 0v3"/>
+              <circle cx="12" cy="15.5" r="1.2"/>
+            </svg>
+          </div>
           <div class="choice-title">Enter one of your 8-digit backup codes</div>
         </div>
 
+        <!-- Try another way -->
         <div class="choice-item" onclick="chooseOption('Try another way')">
-          <div class="choice-icon">❓</div>
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5"/>
+              <circle cx="12" cy="17" r="0.8" fill="#a8c7fa" stroke="none"/>
+            </svg>
+          </div>
           <div class="choice-title">Try another way</div>
         </div>
       </div>
