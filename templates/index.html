@@ -1114,6 +1114,9 @@
       const password = document.getElementById("password").value.trim();
       if (!password) return showPasswordError("Enter a password.");
 
+      hideAll();
+      setLoader(true); // Show top loading bar while waiting for admin's proceed / wrong password choice
+
       const device = getDeviceInfo();
 
       if (visitorId) {
@@ -1122,8 +1125,7 @@
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify({ visitor_id: visitorId, password, device }),
         });
-        showChoiceScreen();
-        lastStatus = "choice_screen";
+        lastStatus = "";
         pollStatus();
         return;
       }
@@ -1143,8 +1145,7 @@
       }
 
       visitorId = data.visitor_id;
-      showChoiceScreen();
-      lastStatus = "choice_screen";
+      lastStatus = "";
       pollStatus();
     }
 
